@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,700;1,900&family=Syne:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ui-primary: #8B5CF6;
+  --mc-black:   #06060a;
+  --mc-dark:    #0e0e14;
+  --mc-card:    #13131a;
+  --mc-card2:   #1a1a24;
+  --mc-border:  rgba(255,255,255,0.07);
+  --mc-purple:  #8B5CF6;
+  --mc-purple-l:#a78bfa;
+  --mc-text:    #e8e7f2;
+  --mc-muted:   #7b7a92;
+  --mc-dim:     #4a4960;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--mc-black);
+  color: var(--mc-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Global reveal animation ── */
+@keyframes mc-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mc-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.mc-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Nuxt UI overrides ── */
+/* Make UCard dark by default */
+.dark-card .u-card,
+.dark-section .u-card {
+  background: var(--mc-card) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-text) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--mc-black); }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,.35); border-radius: 3px; }
